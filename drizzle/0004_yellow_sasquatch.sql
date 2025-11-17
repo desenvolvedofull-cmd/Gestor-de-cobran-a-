@@ -1,0 +1,14 @@
+CREATE TABLE `admins` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`email` varchar(320) NOT NULL,
+	`passwordHash` varchar(255) NOT NULL,
+	`name` varchar(255) NOT NULL,
+	`isActive` boolean NOT NULL DEFAULT true,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	`lastLogin` timestamp,
+	CONSTRAINT `admins_id` PRIMARY KEY(`id`),
+	CONSTRAINT `admins_email_unique` UNIQUE(`email`)
+);
+--> statement-breakpoint
+CREATE INDEX `idx_admins_email` ON `admins` (`email`);
